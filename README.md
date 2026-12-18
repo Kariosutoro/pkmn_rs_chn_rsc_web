@@ -30,67 +30,7 @@
 
 ---
 
-## 二、部署到 GitHub Pages（推荐）
-
-### 1. 创建仓库并上传
-
-1. 在 GitHub 新建一个仓库（建议公开仓库，例如 `rsc-patch-web`）。
-2. 把本压缩包里的**全部文件**上传到仓库根目录（保持上面的目录结构，`.github` 文件夹也要一起上传）。
-   - 可以直接把文件拖进网页上传，或用 `git`：
-     ```bash
-     git init
-     git add -A
-     git commit -m "init"
-     git remote add origin https://github.com/<你的用户名>/<你的仓库名>.git
-     git branch -M main
-     git push -u origin main
-     ```
-
-### 2. 开启 GitHub Pages
-
-1. 进入仓库 **Settings → Pages**。
-2. **Build and deployment → Source** 选择 `Deploy from a branch`。
-3. 分支选 `main`，目录选 `/(root)`，保存。
-4. 等待几十秒后，访问 `https://<你的用户名>.github.io/<你的仓库名>/` 即可打开网页。
-
-### 3. 确认自动更新已启用
-
-自动同步靠仓库内置的 GitHub Actions 工作流（`.github/workflows/update-patches.yml`），需要两步确认：
-
-1. 进入仓库 **Settings → Actions → General**，在 **Workflow permissions** 里选择 **Read and write permissions**，并勾选 **Allow GitHub Actions to create and approve pull requests**（或至少确保有写权限）。
-   - 工作流需要写权限才能把更新后的 `patches.js` 提交回仓库。
-2. 打开 **Actions** 标签页，确认左侧能看到 `Sync RSC patches`，可点 **Run workflow** 手动触发一次测试。
-
-之后它会在每天 UTC 03:00（北京时间 11:00）自动检查上游 Release：
-
-- 若上游没有新版本 → 什么都不做。
-- 若发现新版本 → 下载官方补丁包、重建 `patches.js` 并提交到仓库；Pages 随后自动发布新内容，网页随之更新。
-
-网页里也会显示「补丁数据更新于 <日期>」，方便确认当前版本。
-
----
-
-## 三、自动更新是怎么工作的
-
-因为 GitHub 的 Release 资源下载链接不带跨域（CORS）头，浏览器无法直接读取，所以采用「定时同步静态文件」的方式：
-
-```
-GitHub Actions（每天一次）
-   └─ 调 GitHub API 查上游最新 Release
-        └─ 对比发布时间，有新版才继续
-             └─ 下载官方 Manual 补丁包
-                  └─ 解析简中 + 繁中补丁，重建 patches.js
-                       └─ 提交回仓库
-                            └─ GitHub Pages 自动发布 → 网页拿到新补丁
-```
-
-网页本身只读取仓库里的静态 `patches.js`，因此部署后完全不需要服务器。
-
-如果你想立即更新，可以在 **Actions → Sync RSC patches → Run workflow** 手动跑一次，通常一分钟内完成。
-
----
-
-## 四、常见问题
+## 二、常见问题
 
 **Q：网页提示"暂时无法检查更新"？**
 A：这不影响使用，内置补丁照常可用。在 Pages 上，更新由仓库自动同步完成；只要 Actions 正常运行，过一天刷新页面即可看到新版本。
@@ -109,7 +49,7 @@ A：点击页面右上角的「简 / 繁」按钮，选择会保存在本地，�
 
 ---
 
-## 五、说明
+## 三、说明
 
 - 补丁版权归 RSC 汉化组及上游项目所有，本项目仅做本地应用封装。
 - 游戏 ROM 版权归任天堂 / Game Freak / Creatures / The Pokémon Company 所有。
