@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>红/蓝宝石汉化补丁网页</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="strip"></div>
+<header><div class="w hd">
+<div class="logo" id="logo">宝可梦 红宝石 / 蓝宝石 · 汉化补丁向导</div>
+<nav><a href="https://github.com/UWorldGX/pkmn_rs_chn_rsc" target="_blank" rel="noopener">原仓库</a><a href="https://github.com/UWorldGX/pkmn_rs_chn_rsc/releases/tag/v3a" target="_blank" rel="noopener" id="releaseNav">补丁发布页</a><button type="button" class="lang-sw" id="langSw" title="切换简繁体">简 / 繁</button></nav>
+</div></header>
+
+<main class="w" style="padding-bottom:10px">
+<section class="hero" id="hero">
+<div><h1 id="heroTitle">重返丰缘，从这一步开始</h1></div>
+<div class="hmeta">
+<div class="upd"><i></i>补丁数据更新于 <strong id="patchDateValue">—</strong></div>
+<div class="tags"><span class="tag">本地处理，ROM不上传</span><span class="tag" id="heroEditionBadge">简中 v3a</span></div>
+</div>
+</section>
+
+<!-- 更新提示（沿用 warn 风格；无更新时隐藏） -->
+<div class="warn" id="updateBanner" hidden style="margin:8px 0 14px">
+<span>ℹ</span><span><b id="updateTitle">检查更新</b> · <span id="updateMsg"></span></span>
+<button type="button" class="dev" id="updateNow" hidden style="margin-left:auto">查看发布页</button>
+</div>
+
+<div class="steps" id="steps">
+<button class="st" data-n="1"><b>1</b>选择 ROM</button>
+<button class="st" data-n="2"><b>2</b>配置补丁</button>
+<button class="st" data-n="3"><b>3</b>生成 ROM</button>
+</div>
+
+<!-- STEP 1 -->
+<div data-s="step1">
+<section class="panel">
+<h2>第一步 · 选择原版 ROM</h2>
+<p class="lead">仅支持美版原版《红宝石／蓝宝石》v1.0、v1.1、v1.2。选好文件后，程序会通过 CRC32 自动识别游戏与版本。</p>
+<div class="drop" id="drop">
+<img class="drop-art" src="favicon.svg" alt="">
+<div class="t">把 .gba 文件拖到这里，或点击选择</div>
+<div class="s">文件大小应为 16,777,216 字节（美版原版 ROM），也支持 .zip</div>
+<button type="button" class="btn" id="pick">浏览原版 ROM</button>
+<input type="file" id="file" accept=".gba,.zip,application/zip,application/octet-stream" multiple hidden>
+</div>
+<!-- 已识别 ROM 卡片：红/蓝各一条（真实功能，点击切换当前生成） -->
+<div id="romRows"></div>
+<div class="note"><b>为什么需要原版 ROM？</b><p>本向导只包含汉化补丁，不包含任天堂的 ROM，请使用你合法拥有的美版原版 ROM。原文件不会被修改，v1.0 和 v1.1 会在生成时自动升级到 v1.2。</p></div>
+<div class="warn" id="romError" hidden style="margin:12px 0 0"><span>⚠</span><span id="romErrorMsg"></span></div>
+</section>
+<div class="nav"><span></span><button class="btn pri" data-go="step2">下一步：配置补丁</button></div>
+</div>
+
+<!-- STEP 2 -->
+<div data-s="step2" hidden>
+<section class="panel">
+<h2>第二步 · 配置补丁</h2>
+<p class="lead">不想纠结就选一键，想自己挑就选手动配置。选项只影响本次生成的 ROM，不会改动原文件。</p>
+
+<div class="opts" id="modes">
+<label class="opt"><input type="radio" name="mode" value="auto" checked><strong>一键打补丁 <span style="display:inline;color:var(--ok)">· 推荐</span></strong><span>直接采用整合好的推荐方案，不用做任何选择。</span></label>
+<label class="opt"><input type="radio" name="mode" value="manual"><strong>手动配置</strong><span>自己决定译名、Logo 风格，以及是否支持跨世代传输。</span></label>
+</div>
+
+<div id="pOne" hidden style="margin-top:16px">
+<div class="grp" style="margin-bottom:0"><h3>一键方案包含</h3>
+<ul class="chk">
+<li><strong>日版美术风格</strong><small>画面素材采用日版的美术风格。</small></li>
+<li><strong>宝可梦中文名</strong><small>精灵名称显示为中文。</small></li>
+<li><strong>地图漏洞修复</strong><small>修复游戏地图中已知的漏洞。</small></li>
+<li><strong>拼音盲文</strong><small>盲文谜题处使用拼音显示。</small></li>
+</ul></div>
+</div>
+
+<div id="pMan" hidden style="margin-top:16px">
+<div class="cfgcol">
+<div class="grp"><h3><span class="qn">1</span>宝可梦译名</h3><div class="stack">
+<label class="opt"><input type="radio" name="tr" value="modern" checked><strong>新官中译名</strong><span>游戏内名词将显示为《晶灿钻石／明亮珍珠》及以后的官中名称</span></label>
+<label class="opt" id="trClassic"><input type="radio" name="tr" value="classic"><strong>旧官中译名</strong><span>游戏内名词将显示为《究极之日／究极之月》及以前的官中名称</span></label></div></div>
+<div class="grp"><h3><span class="qn">2</span>标题 Logo 风格</h3><div class="stack">
+<label class="opt"><input type="radio" name="logo" value="jp" checked><strong>日版风格 Logo</strong><span>日文标题美术，Pokémon 译为精灵宝可梦</span></label>
+<label class="opt"><input type="radio" name="logo" value="en"><strong>美版风格 Logo</strong><span>美版标题美术，Pokémon 译为宝可梦</span></label></div></div>
+<div class="grp"><h3><span class="qn">3</span>跨世代传输</h3><div class="stack">
+<label class="opt"><input type="radio" name="xfer" value="yes"><strong>想要</strong><span>游戏中宝可梦和主角备选名将显示为英文</span></label>
+<label class="opt"><input type="radio" name="xfer" value="no" checked><strong>不要</strong><span>你可以自由选择宝可梦名使用的语言</span></label></div></div>
+<div class="grp" id="nameLangGroup"><h3><span class="qn">4</span>默认名称显示</h3><div class="stack">
+<label class="opt"><input type="radio" name="nameLang" value="cn" checked><strong>中文名</strong><span>游戏内宝可梦和主角备选名将显示为官中名称（推荐）</span></label>
+<label class="opt"><input type="radio" name="nameLang" value="jp"><strong>日文名</strong><span>宝可梦名使用日文假名，并非 100% 可靠</span></label>
+<label class="opt" id="namePirate"><input type="radio" name="nameLang" value="pirate"><strong>D商名</strong><span>宝可梦和道具名使用旧 D 商汉化名称，纯图一乐</span></label></div></div>
+<div class="grp"><h3><span class="qn" id="extraQn">5</span>附加功能补丁（可多选）</h3><div class="opts">
+<label class="opt"><input type="checkbox" id="extraMap" checked><strong>地图漏洞修复</strong><span>修复原版部分地图图块漏洞</span></label>
+<label class="opt"><input type="checkbox" id="extraBraille" checked><strong>拼音盲文</strong><span>遗迹盲文谜题将汉化为现行拼音盲文</span></label>
+<label class="opt"><input type="checkbox" id="extraCopyright"><strong>版权声明汉化</strong><span>开场及部分版权声明将显示为版权方在华注册名称</span></label>
+</div></div>
+</div>
+</div>
+
+<div class="grp" id="pName" hidden style="margin:14px 0 0"><h3>输出文件名</h3>
+<div class="fld"><input class="inp mono" id="oname" value="Pokemon_Ruby_CHS.gba" spellcheck="false"></div></div>
+
+<p class="tip"><b>小提示：</b>日版风格Logo支持联动四代日版，美版风格Logo支持联动四代美版，但本质都是基于美版汉化。</p>
+</section>
+<div class="nav"><button class="btn" data-go="step1">上一步</button><button class="btn pri" id="to3" disabled>下一步：生成 ROM</button></div>
+</div>
+
+<!-- STEP 3 -->
+<div data-s="step3" hidden>
+<section class="panel">
+<h2>第三步 · 生成 ROM</h2>
+<p class="lead">确认下面的设置后开始生成。整个过程在你的浏览器里完成，耗时通常只有几秒。</p>
+<dl class="sum" id="sum"></dl>
+<div class="bar"><i id="fill"></i></div>
+<ul class="log" id="log"></ul>
+<div class="done" id="done" hidden>
+<div><h3>生成完成</h3><p>原文件没有被修改。</p></div>
+<div class="acts"><span class="tag mono" id="crcTag">CRC32 · —</span><button class="btn pri" type="button" id="downloadBtn">下载 <span id="dn" class="mono">Pokemon_Ruby_CHS.gba</span></button></div>
+</div>
+</section>
+<div class="nav"><button class="btn" data-go="step2">上一步</button><button class="btn pri" id="gen">开始生成</button></div>
+</div>
+
+<!-- HIDDEN -->
+<div data-s="hidden" hidden>
+<section class="panel hid">
+<h2>调试模式 · 开发者工具</h2>
+<div class="warn"><span>⚠</span><span>这些选项会绕过常规保护，可能生成无法运行的 ROM。常规使用请回到向导。</span></div>
+<div class="hg">
+<div>
+<!-- 真实功能保留：本机 ROM 加载 -->
+<div class="grp"><h3>本机 ROM</h3>
+<div class="fld" style="margin-bottom:6px">
+<button class="btn" type="button" id="hiddenRuby">红宝石</button>
+<button class="btn" type="button" id="hiddenSapphire">蓝宝石</button>
+<button class="btn" type="button" id="hiddenRemote" hidden>↻ 从网盘读取</button>
+<button class="btn" type="button" id="hiddenPick">选择 ROM</button>
+<input type="file" id="hiddenRomInput" accept=".gba,.zip,application/zip,application/octet-stream" multiple hidden>
+</div>
+<p style="font-size:12.5px;color:var(--mut);margin:0" id="hiddenStatus">正在查找 ROM…</p>
+</div>
+<div class="grp"><h3>高级开关</h3>
+<div class="tg"><div><strong>跳过 CRC32 校验</strong><small>允许选择非标准或已修改的 ROM。</small></div><input type="checkbox" class="sw" data-h="跳过 CRC32 校验"></div>
+<div class="tg"><div><strong>强制写入</strong><small>忽略版本不匹配的警告。</small></div><input type="checkbox" class="sw" data-h="强制写入"></div>
+<div class="tg"><div><strong>显示补丁偏移表</strong><small>列出每段补丁的写入位置。</small></div><input type="checkbox" class="sw" data-h="显示补丁偏移表" checked></div>
+<div class="tg"><div><strong>输出调试日志</strong><small>在控制台打印每一步的详细信息。</small></div><input type="checkbox" class="sw" data-h="输出调试日志" checked></div>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="exp" type="button">导出补丁清单</button><button class="btn" id="rst" type="button">重置全部</button></div>
+</div>
+<div>
+<div class="grp"><h3>控制台</h3><pre class="term mono" id="term">[dev] 调试模式已启用
+[dev] 等待操作……
+</pre></div>
+<div class="grp" style="margin-bottom:0"><h3>补丁段列表 <em>示例数据</em></h3>
+<div class="tw"><table class="tbl mono">
+<thead><tr><th>偏移</th><th>长度</th><th>类型</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>0x0003A0C0</td><td>4,096</td><td>文本表</td><td style="color:#7CFFB2">就绪</td></tr>
+<tr><td>0x000B4E00</td><td>12,288</td><td>字库</td><td style="color:#7CFFB2">就绪</td></tr>
+<tr><td>0x0012C000</td><td>2,048</td><td>图形</td><td style="color:#7CFFB2">就绪</td></tr>
+<tr><td>0x00FFFFB0</td><td>16</td><td>头部校验</td><td style="color:#FFD84D">待重算</td></tr>
+</tbody></table></div></div>
+</div>
+</div>
+</section>
+<div class="nav"><button class="btn pri" data-go="step1">退出调试模式</button><span></span></div>
+</div>
+</main>
+
+<!-- ROM 校验失败确认弹窗 -->
+<div class="modal" id="verifyModal" hidden>
+<div class="modal-mask" id="verifyMask"></div>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+<div class="modal-ic">⚠</div>
+<h3 id="verifyTitle">ROM 未通过验证</h3>
+<p class="modal-lead" id="verifyLead">这个 ROM 的 CRC32 与收录的美版原版 ROM 不一致，无法自动确认游戏与版本。</p>
+<div class="modal-info" id="verifyInfo"></div>
+<p class="modal-warn" id="verifyWarn">跳过验证后将按 ROM 头部信息推断游戏与版本，生成结果可能不正确，请自行测试。</p>
+<div class="modal-actions">
+<button type="button" class="btn" id="verifyCancel">取消</button>
+<button type="button" class="btn pri" id="verifySkip">跳过验证</button>
+</div>
+</div>
+</div>
+
+<footer>
+<p>本工具仅提供本地补丁应用功能，不提供 ROM，仅供个人学习使用，禁止商业用途，请支持正版。</p>
+<p>版权所有：任天堂 / Game Freak / Creatures / The Pokémon Company</p>
+</footer>
+
+<!-- 可选：ROM 直链配置。留空即可，网页默认从本地选择 ROM。
+     如需远程读取，把文件直链填入对应字段；直链需允许跨域下载（CORS）。 -->
+<script>
+window.RSC_ROM_SOURCE = {
+  zip: "",
+  ruby: "",
+  sapphire: ""
+};
+</script>
+<script src="patches.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body></html>
